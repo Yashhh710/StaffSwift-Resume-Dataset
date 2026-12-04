@@ -19,6 +19,24 @@ def utcnow():
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
 app = Flask(__name__)
+
+
+@app.get("/")
+def home():
+    return jsonify({
+        "success": True,
+        "message": "StaffSwift Backend API is running!",
+        "status": "healthy"
+    })
+
+
+@app.get("/api/health")
+def health():
+    return jsonify({
+        "success": True,
+        "status": "healthy"
+    })
+
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///staffswift.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'development-only-secret')
